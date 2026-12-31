@@ -287,7 +287,7 @@ Runtime folders are ignored by Git. No analytics, remote fonts or CDN assets are
    user-specific thresholds, with validation and explicit approval.
 2. **Head rotation improvements:** verify real-camera landmark geometry, direction signs,
    neutral pose and smoothing. The current optional detector remains experimental.
-3. **Mobile-phone detection:** optionally integrate the archived trained YOLO model.
+3. **Mobile-phone detection:** integrate the archived trained YOLO model.
 
 No validated accuracy or safety claims yet.
 
