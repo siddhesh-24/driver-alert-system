@@ -291,6 +291,10 @@ Runtime folders are ignored by Git. No analytics, remote fonts or CDN assets are
 
 No validated accuracy or safety claims yet.
 
+## Contributor
+
+[Siddhesh Waigankar](https://github.com/siddhesh-24)
+
 ## License
 
 Original V1 application code is provided under the [MIT License](LICENSE).
