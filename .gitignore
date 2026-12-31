@@ -1,0 +1,39 @@
+# Archived prototypes, datasets, videos & old models
+_archive/
+
+# Runtime logs, snapshots & local sample media
+data/logs/*
+!data/logs/.gitkeep
+data/snapshots/*
+!data/snapshots/.gitkeep
+data/samples/
+data/settings.json
+data/settings.tmp
+data/sessions/
+data/legacy-events.csv
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

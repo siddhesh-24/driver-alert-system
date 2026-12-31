@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Driver Alert System: local eye-closure and yawning monitoring with configurable alerts.">
+  <title>Driver Alert System</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Driver Alert System home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 9v11c0 9-15 17-15 17S5 29 5 20V9Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 20h5l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>DRIVER ALERT<span class="brand-sub">SYSTEM</span></span>
+    </a>
+    <nav aria-label="Main navigation"><a class="nav-active" href="#overview" data-panel="overview">Overview</a><a href="#incidents" data-panel="incidents">History</a><a href="#how-it-works" data-panel="how-it-works">How it works</a></nav>
+    <div class="header-tools"><span id="connection" class="connection"><span class="dot"></span>Connecting</span><button id="settings-open" class="button secondary">Settings <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main id="workspace">
+    <div class="page-heading"><div><span class="eyebrow">LOCAL-FIRST / COMPUTER VISION</span><h1>Driver Alert System</h1><p>Eye closure and yawning alerts, on your terms. Your video stays on this machine.</p></div><span class="version">V1.1 <span>PROTOTYPE</span></span></div>
+    <div id="notification" class="notification hidden" role="alert"></div>
+    <section id="overview" class="tab-panel" aria-label="Monitoring overview">
+    <section class="setup-bar" aria-label="Session controls">
+      <div class="source-controls"><label for="source-kind">VIDEO SOURCE</label><select id="source-kind"><option value="camera">Live camera</option><option value="video">Local sample video</option></select><label for="camera-index" class="sr-only">Camera index</label><input id="camera-index" type="number" min="0" max="9" value="0" aria-label="Camera index"><select id="video-name" class="hidden" aria-label="Sample video"></select><button id="refresh-videos" class="button secondary hidden">Refresh videos</button></div>
+      <div class="session-controls"><button id="check" class="button secondary">1. Check source</button><button id="start" class="button primary" disabled>2. Start monitoring</button><button id="stop" class="button danger" disabled>Stop</button></div>
+    </section>
+    <p id="source-hint" class="source-hint">The backend accesses your local camera only after you click Check source.</p>
+    <div class="monitor-grid">
+      <section class="panel video-panel">
+        <div class="panel-header"><h2><span class="dot"></span> Live workspace</h2><label class="mirror-control" title="Mirrors the preview only. Calculations and saved snapshots stay unmirrored."><input id="mirror" type="checkbox" checked> Mirror preview</label><span id="mode-label" class="small-tag">IDLE</span></div>
+        <div class="video-stage">
+          <img id="video" class="hidden" alt="Live camera preview processed locally">
+          <div id="video-empty" class="video-empty"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="13" y="20" width="54" height="42" rx="12"/><circle cx="40" cy="41" r="12"/><path d="M28 20l5-7h14l5 7"/></svg><h3>Your monitoring workspace</h3><p>Check your camera, position your face in view,<br>then start your session.</p><span>NO VIDEO IS UPLOADED</span></div>
+          <div class="video-corners" aria-hidden="true"></div>
+          <div id="video-badge" class="video-badge hidden"><span class="dot"></span> LOCAL VIDEO FEED</div>
+          <div class="video-bottom"><span id="face-label">Face detection pending</span><span id="fps">— FPS</span></div>
+        </div>
+        <div class="readiness"><div><span id="camera-check" class="check-dot"></span><span>Camera frames</span></div><div><span id="face-check" class="check-dot"></span><span>Face landmarks</span></div><div><span id="ready-check" class="check-dot"></span><span>Ready to monitor</span></div></div>
+        <div class="message-strip"><span id="status-message" role="status">Select a source and run the readiness check.</span></div>
+      </section>
+      <aside class="telemetry">
+        <section id="state-card" class="panel state-card" data-state="idle">
+          <div class="state-top"><span class="eyebrow">DRIVER STATUS</span><button id="mute" class="icon-button" aria-label="Mute alarm" aria-pressed="false">Sound on</button></div>
+          <div class="state-display"><span class="state-orbit" aria-hidden="true"><span></span></span><div><h2 id="state-title">Standing by</h2><p id="state-description">Complete the readiness check.</p></div></div>
+          <div class="state-footer"><span class="dot"></span><span id="state-caption">Assessment inactive</span></div>
+        </section>
+        <section class="panel metrics-panel"><div class="panel-header"><h2>Facial measurements</h2><span id="light" class="small-tag">LIGHT —</span></div>
+          <div class="metric"><div class="metric-top"><span>Eye openness <abbr title="Eye Aspect Ratio">EAR</abbr></span><strong id="ear">—</strong></div><progress id="ear-bar" max="0.5" value="0" aria-label="Eye aspect ratio"></progress><div class="metric-foot"><span id="ear-limit">Threshold —</span><span id="eye-duration">0.0s closed</span></div></div>
+          <div class="metric"><div class="metric-top"><span>Mouth openness <abbr title="Mouth Aspect Ratio">MAR</abbr></span><strong id="mar">—</strong></div><progress id="mar-bar" max="1.5" value="0" aria-label="Mouth aspect ratio"></progress><div class="metric-foot"><span id="mar-limit">Threshold —</span><span id="yawns">0 recent yawns</span></div></div>
+          <div class="pose-label">HEAD POSE <span>EXPERIMENTAL · OPTIONAL</span></div>
+          <div class="pose-grid"><div><span>YAW / LEFT–RIGHT</span><strong id="yaw">—<small>°</small></strong></div><div><span>PITCH / UP–DOWN</span><strong id="pitch">—<small>°</small></strong></div></div><div class="pose-foot"><span id="pose-duration">Detector disabled</span><span>Accuracy improvements planned</span></div>
+        </section>
+      </aside>
+    </div>
+    <div class="lower-grid">
+      <section class="panel trend-panel"><div class="panel-header"><h2>Signal timeline</h2><div class="legend"><span class="ear-key">EAR</span><span class="mar-key">MAR</span><span>Last 30s</span></div></div><canvas id="trend" height="100" aria-label="Live eye and mouth aspect ratio timeline"></canvas><p>Relative signal traces · for observation, not a clinical score</p></section>
+      <section class="panel summary-panel"><div class="panel-header"><h2>Session overview</h2><span id="session-label" class="small-tag">NO SESSION</span></div><div class="summary-grid"><div><strong id="duration">00:00</strong><span>Monitoring time</span></div><div><strong id="incident-count">0</strong><span>Critical incidents</span></div><div><strong id="no-face-time">0s</strong><span>Face unavailable</span></div></div><p id="session-counts">Your session summary will appear here.</p></section>
+    </div>
+    </section>
+    <section id="incidents" class="panel incidents-panel tab-panel hidden" aria-label="Session history">
+      <div class="panel-header"><div><h2>Session history</h2><p>Each monitoring run has its own summary, CSV and snapshots.</p></div><button id="clear-history" class="button danger" disabled>Clear all history</button></div>
+      <div class="history-controls"><label for="session-select">SELECT SESSION</label><select id="session-select"><option value="">No sessions yet</option></select><a id="session-export" class="button secondary disabled" href="/api/events.csv" aria-disabled="true" download>Export session CSV ↓</a><button id="delete-session" class="button danger" disabled>Delete session</button></div>
+      <p id="history-hint" class="history-hint">Preview checks do not create sessions. Stop monitoring before deleting history.</p>
+      <div id="history-summary" class="history-summary">Start monitoring to create your first session.</div>
+      <div id="event-list" class="event-list"><div class="empty-events"><span aria-hidden="true">◎</span><h3>No incidents recorded</h3><p>Critical alerts will appear here with a timestamp, reason and snapshot.</p></div></div>
+    </section>
+    <section id="how-it-works" class="tab-panel hidden" aria-label="How it works">
+      <div class="learn-intro"><span class="eyebrow">UNDERSTAND THE SIGNALS</span><h2>Small measurements. Time-based decisions.</h2><p>MediaPipe locates facial landmarks once per frame. We measure their distances in pixels, then compare ratios with your chosen settings. These are heuristics, not a medical assessment.</p></div>
+      <article class="panel learn-card">
+        <div class="panel-header"><h2>01 / Eye Aspect Ratio — EAR</h2><span class="small-tag">LOWER = MORE CLOSED</span></div>
+        <img src="/diagrams/ear.svg" alt="Six eye points: P1 to P4 is eye width; P2 to P6 and P3 to P5 are vertical openings, which shrink when the eye closes.">
+        <div class="learn-content"><p class="formula">EAR = [d(P2, P6) + d(P3, P5)] / [2 × d(P1, P4)]</p><p><strong>d(A, B)</strong> is the straight-line pixel distance between two landmarks. Average the ratios from both eyes to get the live EAR. Closing the eyes reduces vertical distances, so the ratio falls.</p><details><summary>View the exact MediaPipe points</summary><p>Eye 1: P1–P6 = 33, 160, 158, 133, 153, 144.<br>Eye 2: P1–P6 = 362, 385, 387, 263, 373, 380.</p></details><div class="worked-example">Example: (6 px + 6 px) / (2 × 30 px) = <strong>0.20</strong>. With threshold 0.22, the closure timer starts. An ordinary short blink usually clears before a warning.</div></div>
+      </article>
+      <article class="panel learn-card">
+        <div class="panel-header"><h2>02 / Mouth Aspect Ratio — MAR</h2><span class="small-tag">HIGHER = MORE OPEN</span></div>
+        <img src="/diagrams/mar.svg" alt="Six mouth points: P1 and P4 are corners; two vertical distances increase as the mouth opens, raising MAR.">
+        <div class="learn-content"><p class="formula">MAR = [d(P2, P6) + d(P3, P5)] / [2 × d(P1, P4)]</p><p>The same ratio is applied to mouth points. A larger vertical opening raises MAR. The mouth must remain open long enough and then close to count one completed yawn.</p><details><summary>View the exact MediaPipe points</summary><p>Mouth: P1–P6 = 61, 82, 312, 291, 317, 87.</p></details><div class="worked-example">Example: (40 px + 40 px) / (2 × 60 px) ≈ <strong>0.667</strong>. With threshold 0.60, the mouth-open timer starts. Talking or eating can also produce a high MAR.</div></div>
+      </article>
+      <article class="panel learn-card timing-card">
+        <div class="panel-header"><h2>03 / When does an alert happen?</h2><span class="small-tag">SECONDS, NOT FRAME COUNTS</span></div>
+        <div class="learn-content"><h3>Eye closure — default example</h3><div class="timing-grid"><div><span class="dot"></span><strong>Under 1.0 second</strong><p>EAR below threshold; timer running, no warning yet.</p></div><div><span class="dot"></span><strong>1.0 to under 2.5 seconds</strong><p>Continuous closure triggers a visual Warning.</p></div><div><span class="dot"></span><strong>2.5 seconds and beyond</strong><p>Critical alert, optional sound and local incident evidence.</p></div></div><h3>Yawning — default example</h3><p>MAR &gt; 0.60 for at least 1.5 seconds, followed by mouth closure, counts <strong>one yawn</strong>. A completed yawn shows a brief warning. <strong>Three completed yawns in 60 seconds</strong> trigger Critical. Holding the mouth open does not count multiple yawns.</p><ul><li>Returning across a threshold resets the unfinished timer. Losing the face pauses assessment; it is never reported as Normal.</li><li>Each continuous critical condition is recorded once. The 15-second per-reason cooldown limits recurring records, not visible warnings.</li><li>A 0.5-second recovery warning prevents flicker. Applying settings resets timers, yawn history and cooldowns.</li><li>Preview mode has no alarms or incident recording. All example thresholds can be changed in Settings.</li></ul><p class="learn-disclaimer">Glasses, lighting, camera placement and individual faces affect these measurements. Calibration is future work. Never use this prototype to decide whether driving is safe.</p></div>
+      </article>
+    </section>
+    <footer><span><span class="dot"></span> Local processing. No cloud services.</span><p>Demonstration prototype — not a certified safety system. Never use the dashboard while driving.</p></footer>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <div class="drawer-header"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="settings-title">Detection settings</h2></div><button type="button" id="settings-close" class="icon-button" aria-label="Close settings">✕</button></div>
+      <p class="settings-intro">Tune thresholds for your camera and face. Changes apply without restarting and clear detection timers.</p>
+      <div id="setting-fields"></div>
+      <p id="settings-error" role="alert" class="form-error"></p>
+      <div class="drawer-footer"><label class="checkbox-label"><input id="save-settings" type="checkbox"> Remember on this machine</label><div><button type="button" id="reset-settings" class="button secondary">Restore defaults</button><button type="submit" class="button primary">Apply settings</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form">
+      <h2 id="delete-title">Delete session?</h2><p id="delete-description"></p>
+      <label for="delete-confirmation" id="delete-label">Type DELETE to confirm</label>
+      <input id="delete-confirmation" autocomplete="off" required>
+      <p id="delete-error" class="form-error" role="alert"></p>
+      <div><button id="delete-cancel" type="button" class="button secondary">Cancel</button><button id="delete-confirm" type="submit" class="button danger" disabled>Delete permanently</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

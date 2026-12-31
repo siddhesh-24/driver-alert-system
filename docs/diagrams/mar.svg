@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" role="img" aria-labelledby="title description">
+  <title id="title">Mouth Aspect Ratio: six mouth landmarks</title>
+  <desc id="description">The horizontal distance joins the mouth corners P1 and P4. P2 to P6 and P3 to P5 measure vertical mouth opening. A wider vertical opening increases MAR.</desc>
+  <rect width="800" height="350" rx="16" fill="#0e1511"/>
+  <g font-family="Arial,sans-serif" fill="#e8eee9">
+    <text x="30" y="35" font-size="16" font-weight="bold">RESTING MOUTH</text>
+    <text x="435" y="35" font-size="16" font-weight="bold">OPEN MOUTH</text>
+  </g>
+  <g fill="none" stroke="#40584a" stroke-width="3">
+    <path d="M55 160 Q185 140 315 160 Q185 180 55 160Z"/>
+    <path d="M445 160 C465 35 685 35 705 160 C685 285 465 285 445 160Z"/>
+  </g>
+  <g stroke="#c5ef69" stroke-width="2" stroke-dasharray="5 4"><path d="M55 160H315M445 160H705"/></g>
+  <g stroke="#7ccda5" stroke-width="3"><path d="M130 151V169M240 151V169M520 70V250M630 70V250"/></g>
+  <g fill="#c5ef69">
+    <circle cx="55" cy="160" r="5"/><circle cx="130" cy="151" r="5"/><circle cx="240" cy="151" r="5"/><circle cx="315" cy="160" r="5"/><circle cx="240" cy="169" r="5"/><circle cx="130" cy="169" r="5"/>
+    <circle cx="445" cy="160" r="5"/><circle cx="520" cy="70" r="5"/><circle cx="630" cy="70" r="5"/><circle cx="705" cy="160" r="5"/><circle cx="630" cy="250" r="5"/><circle cx="520" cy="250" r="5"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="13" fill="#e8eee9">
+    <text x="25" y="165">P1</text><text x="121" y="130">P2</text><text x="231" y="130">P3</text><text x="324" y="165">P4</text><text x="231" y="195">P5</text><text x="121" y="195">P6</text>
+    <text x="415" y="165">P1</text><text x="511" y="55">P2</text><text x="621" y="55">P3</text><text x="714" y="165">P4</text><text x="621" y="275">P5</text><text x="511" y="275">P6</text>
+    <text x="30" y="310" font-size="13" fill="#85978b">Small vertical opening: lower MAR.</text><text x="435" y="310" font-size="13" fill="#85978b">Larger vertical opening: higher MAR.</text>
+    <text x="30" y="335" font-size="12" fill="#85978b">Illustrative geometry. Mouth opening alone does not prove a genuine yawn.</text>
+  </g>
+</svg>
